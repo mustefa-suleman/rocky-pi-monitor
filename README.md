@@ -8,6 +8,9 @@ The Pi runs **Rocky Linux 10 for ARM**, built by the Rocky Linux [Alternative Ar
 
 <img src="docs/images/pi-rack.jpg" alt="Raspberry Pi 5 in a DeskPi 1U rack mount" width="700">
 
+![Custom login banner](docs/images/motd-login.png)
+*Custom login banner ([`configs/motd`](configs/motd)): host, OS, SELinux, failed units and the last 3 logins.*
+
 ## Working in 1 GB
 
 | Decision | Why |
