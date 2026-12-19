@@ -1,0 +1,12 @@
+# ~/.ssh/config on the workstation
+
+#----------------------------------------
+# Raspberry Pi 5 (1 GB)
+#----------------------------------------
+
+# Rocky 10 | microSD
+Host rpi rpi5-rocky
+    HostName <pi-ip>
+    User rocky
+    IdentityFile ~/.ssh/id_ed25519
+    IdentitiesOnly yes

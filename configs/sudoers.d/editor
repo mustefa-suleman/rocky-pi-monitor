@@ -1,0 +1,3 @@
+# Install with: sudo visudo -f /etc/sudoers.d/editor
+# Keeps the editor variables when you run sudo, so systemctl edit opens vim.
+Defaults env_keep += "EDITOR VISUAL SYSTEMD_EDITOR SUDO_EDITOR"

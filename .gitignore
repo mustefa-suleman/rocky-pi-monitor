@@ -1,0 +1,14 @@
+# Real secrets never go in git. Only *.example files are committed.
+configs/pve-exporter/pve.yml
+*.env
+.env*
+*.pem
+*.key
+*.crt
+.vault_pass*
+*.retry
+
+# Editor and OS clutter
+*.swp
+*~
+.DS_Store

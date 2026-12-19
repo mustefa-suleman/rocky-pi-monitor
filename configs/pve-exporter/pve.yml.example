@@ -1,0 +1,9 @@
+# Copy to /etc/pve-exporter/pve.yml with mode 600.
+# Never commit the real file (it is listed in .gitignore).
+default:
+  user: monitor@pve
+  token_name: monitor
+  token_value: REPLACE-WITH-TOKEN-SECRET
+  # The Proxmox certificate is checked against the Proxmox root CA,
+  # mounted into the container (see configs/systemd/pve-exporter.container).
+  verify_ssl: true

@@ -1,0 +1,59 @@
+# Baseline for a fresh Rocky 10 SBC image.
+# Status: draft, not yet run against the Pi.
+# Run: ansible-playbook -i inventory.ini pi-baseline.yml --ask-pass --ask-become-pass
+# Needs: ansible-galaxy collection install ansible.posix community.general
+- name: Baseline rpi5-rocky
+  hosts: pi
+  become: true
+  vars:
+    # The only host allowed to reach Prometheus (Grafana workstation). Set a DHCP reservation for it.
+    grafana_client_ip: "<thinkpad-ip>"
+  tasks:
+    - name: Set hostname
+      ansible.builtin.hostname:
+        name: rpi5-rocky
+
+    - name: Install packages
+      ansible.builtin.dnf:
+        name: [vim, bash-completion, tmux, chrony, podman, prometheus]
+        state: present
+
+    - name: Install SSH key for rocky
+      ansible.posix.authorized_key:
+        user: rocky
+        key: "{{ lookup('file', '~/.ssh/id_ed25519.pub') }}"
+
+    - name: Harden sshd
+      ansible.builtin.copy:
+        src: ../configs/ssh/10-hardening.conf
+        dest: /etc/ssh/sshd_config.d/10-hardening.conf
+        mode: "0600"
+        validate: /usr/sbin/sshd -t -f %s
+      notify: Reload sshd
+
+    - name: Deploy Prometheus config
+      ansible.builtin.copy:
+        src: ../configs/prometheus/prometheus.yml
+        dest: /etc/prometheus/prometheus.yml
+        mode: "0644"
+      notify: Restart prometheus
+
+    - name: Allow Prometheus only from the Grafana workstation
+      ansible.posix.firewalld:
+        rich_rule: 'rule family=ipv4 source address={{ grafana_client_ip }}/32 port port=9090 protocol=tcp accept'
+        permanent: true
+        immediate: true
+        state: enabled
+
+    # TODO: node_exporter binary (checksum) + unit, pve-exporter Quadlet + CA, static IP (community.general.nmcli)
+
+  handlers:
+    - name: Reload sshd
+      ansible.builtin.service:
+        name: sshd
+        state: reloaded
+
+    - name: Restart prometheus
+      ansible.builtin.service:
+        name: prometheus
+        state: restarted

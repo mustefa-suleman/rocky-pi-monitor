@@ -1,0 +1,28 @@
+# Quadlet unit: /etc/containers/systemd/pve-exporter.container
+# systemd generates pve-exporter.service from this file on daemon-reload.
+# Replaces the older `podman generate systemd` unit, which is deprecated.
+
+[Unit]
+Description=Prometheus PVE exporter (Podman)
+Wants=network-online.target
+After=network-online.target
+
+[Container]
+# Pinned version. Check for updates with: podman search --list-tags docker.io/prompve/prometheus-pve-exporter
+Image=docker.io/prompve/prometheus-pve-exporter:3.12.0
+ContainerName=pve-exporter
+PublishPort=127.0.0.1:9221:9221
+Volume=/etc/pve-exporter/pve.yml:/etc/prometheus/pve.yml:ro,Z
+Volume=/etc/pve-exporter/pve-root-ca.pem:/etc/prometheus/pve-root-ca.pem:ro,Z
+# Python requests trusts this CA bundle, so verify_ssl: true works with the Proxmox CA
+Environment=REQUESTS_CA_BUNDLE=/etc/prometheus/pve-root-ca.pem
+# Least privilege: read-only root filesystem, no capabilities, no privilege escalation
+ReadOnly=true
+DropCapability=ALL
+NoNewPrivileges=true
+
+[Service]
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

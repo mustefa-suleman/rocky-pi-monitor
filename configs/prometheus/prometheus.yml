@@ -1,0 +1,22 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Proxmox host, read through pve-exporter (Podman, localhost only)
+  - job_name: pve
+    metrics_path: /pve
+    static_configs:
+      - targets: ['localhost:9221']
+    params:
+      target: ['<proxmox-ip>']
+
+  # The Pi itself
+  - job_name: pi
+    static_configs:
+      - targets: ['localhost:9100']
+
+  # Prometheus self-monitoring
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']

@@ -1,0 +1,11 @@
+
+  rpi5-rocky  ·  Raspberry Pi 5 Model B Rev 1.1
+
+  OS      Rocky Linux 10 (SBC image, Alt Images SIG)
+  Kernel  altarch RPi kernel (separate repo: altarch-rockyrpi)
+  RAM     990 MiB  — firmware-locked, not upgradeable
+
+  EXPERIMENTAL image · kernel comes from a separate RPi repo
+  Re-run /usr/bin/fix-wifi-rpi.sh after any linux-firmware upgrade
+  root password disabled — rocky is the sudoer
+
